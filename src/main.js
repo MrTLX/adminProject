@@ -19,6 +19,11 @@ Vue.config.productionTip = false
 Vue.prototype.$apis = API
 Vue.prototype.$utils = utils
 
+if (process.env.NODE_ENV === 'development') {
+  const bootstrap = require('./mock').default
+  bootstrap()
+}
+
 new Vue({
   router,
   store,
